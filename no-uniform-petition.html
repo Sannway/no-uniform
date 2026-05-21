@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No School Uniforms — Sign the Petition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #e8c84a;
+    --gold-light: #f5d55a;
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: #1e1e1e;
+    --text: #f0ede8;
+    --muted: #666;
+    --dim: #444;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+
+  /* Glow blobs */
+  .blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.07;
+  }
+  .blob-1 { width: 400px; height: 400px; background: var(--gold); top: -100px; left: -100px; }
+  .blob-2 { width: 300px; height: 300px; background: #f5a623; bottom: 100px; right: -80px; }
+
+  main { position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 72px 24px 48px;
+    text-align: center;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 10vw, 80px);
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    margin-bottom: 22px;
+    background: linear-gradient(135deg, #f0ede8 30%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero p {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 460px;
+    margin: 0 auto 44px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .divider {
+    width: 1px;
+    height: 52px;
+    background: linear-gradient(to bottom, transparent, #2a2a2a, transparent);
+    margin: 0 auto 40px;
+    animation: fadeUp 0.6s 0.25s ease both;
+  }
+
+  /* ── COUNTER ── */
+  .counter-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 28px 28px;
+    margin: 0 auto 28px;
+    max-width: 480px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .counter-block::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 50%; transform: translateX(-50%);
+    width: 140px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .counter-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #444;
+    margin-bottom: 10px;
+  }
+
+  .counter-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .counter-number.bump { transform: scale(1.1); }
+
+  .counter-sub {
+    font-size: 13px;
+    color: #3a3a3a;
+  }
+
+  .progress-wrap { margin-top: 24px; }
+
+  .progress-bar {
+    height: 4px;
+    background: #1a1a1a;
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--gold), #f5a623);
+    border-radius: 100px;
+    width: 0%;
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 3px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 11px;
+    color: #3a3a3a;
+  }
+
+  /* ── SIGN BUTTON ── */
+  .sign-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto 14px;
+    padding: 20px;
+    background: var(--gold);
+    color: #0a0a0a;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .sign-btn:hover:not(:disabled) {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 36px rgba(232, 200, 74, 0.22);
+  }
+
+  .sign-btn:active:not(:disabled) { transform: translateY(0); }
+
+  .sign-btn:disabled {
+    background: #161616;
+    color: #333;
+    cursor: not-allowed;
+    border: 1px solid #222;
+    box-shadow: none;
+    transform: none;
+  }
+
+  /* ── SIGNED MESSAGE ── */
+  .signed-msg {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-width: 480px;
+    margin: 0 auto 14px;
+    padding: 15px;
+    background: #0b1e0b;
+    border: 1px solid #1a3a1a;
+    border-radius: 12px;
+    color: #5cb85c;
+    font-size: 14px;
+  }
+
+  /* ── ANON NOTE ── */
+  .anon-note {
+    text-align: center;
+    font-size: 12px;
+    color: #383838;
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    animation: fadeUp 0.6s 0.5s ease both;
+  }
+
+  /* ── SHARE ── */
+  .share-row {
+    display: flex;
+    gap: 10px;
+    max-width: 480px;
+    margin: 0 auto 64px;
+    animation: fadeUp 0.6s 0.55s ease both;
+  }
+
+  .share-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+
+  .share-btn:hover { background: #181818; border-color: #333; color: var(--text); }
+  .share-btn i { font-size: 20px; }
+
+  /* ── WHY SECTION ── */
+  .why-section {
+    border-top: 1px solid #141414;
+    padding: 56px 24px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 32px;
+    color: var(--text);
+  }
+
+  .reasons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+
+  .reason-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .reason-card:hover { border-color: #2a2a2a; transform: translateY(-2px); }
+
+  .reason-icon {
+    font-size: 22px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .reason-card h3 {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .reason-card p {
+    font-size: 13px;
+    color: #4a4a4a;
+    line-height: 1.65;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 11px;
+    color: #252525;
+    border-top: 1px solid #111;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pop {
+    0%   { transform: scale(1); }
+    45%  { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+
+  .do-pop { animation: pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .hero { padding: 48px 20px 36px; }
+    .counter-number { font-size: 56px; }
+    .share-row { gap: 8px; }
+    .share-btn { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<main>
+  <div class="hero">
+    <span class="badge"><i class="ti ti-writing"></i> Open Petition</span>
+    <h1>No School<br>Uniforms</h1>
+    <p>Every student deserves the freedom to express who they are. School should nurture individuality — not suppress it with mandatory uniforms. Let kids wear their own clothes.</p>
+    <div class="divider"></div>
+
+    <div class="counter-block">
+      <div class="counter-label">Signatures collected</div>
+      <div class="counter-number" id="count">—</div>
+      <div class="counter-sub" id="sub-text">Loading signatures...</div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+        <div class="progress-meta">
+          <span>0</span>
+          <span id="goal-label">Goal: 1,000</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="sign-btn" id="sign-btn" onclick="signPetition()">
+      <i class="ti ti-pencil"></i> Sign the Petition
+    </button>
+
+    <div class="signed-msg" id="signed-msg">
+      <i class="ti ti-circle-check"></i>
+      You've signed! Thank you for your support.
+    </div>
+
+    <p class="anon-note">
+      <i class="ti ti-shield-lock"></i>
+      Completely anonymous &nbsp;·&nbsp; No account needed &nbsp;·&nbsp; Works in incognito
+    </p>
+
+    <div class="share-row">
+      <button class="share-btn" onclick="copyLink()">
+        <i class="ti ti-link"></i><span id="copy-label">Copy link</span>
+      </button>
+      <button class="share-btn" onclick="shareWhatsApp()">
+        <i class="ti ti-brand-whatsapp"></i>WhatsApp
+      </button>
+      <button class="share-btn" onclick="shareTwitter()">
+        <i class="ti ti-brand-twitter"></i>Twitter / X
+      </button>
+    </div>
+  </div>
+
+  <div class="why-section">
+    <p class="section-eyebrow">The case for change</p>
+    <h2 class="section-title">Why this matters</h2>
+    <div class="reasons">
+      <div class="reason-card">
+        <i class="ti ti-palette reason-icon"></i>
+        <h3>Self-expression</h3>
+        <p>Clothing is one of the earliest ways children express their identity and creativity.</p>
+      </div>
+      <div class="reason-card">
+        <i class="ti ti-heart reason-icon"></i>
+        <h3>Mental well-being</h3>
+        <p>Dressing comfortably improves confidence and day-to-day happiness at school.</p>
+      </div>
+      <div class="reason-card">
+        <i class="ti ti-wallet reason-icon"></i>
+        <h3>Financial relief</h3>
+        <p>Families already own clothes. Uniforms add an unnecessary burden every year.</p>
+      </div>
+      <div class="reason-card">
+        <i class="ti ti-bulb reason-icon"></i>
+        <h3>Better learning</h3>
+        <p>Research shows creative freedom in schools leads to higher engagement and better outcomes.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>Built with conviction · Every signature counts</footer>
+
+<script>
+  const GOAL = 1000;
+  // CountAPI namespace — change "no-uniform-petition-2024" to something unique for your petition
+  const NAMESPACE = 'no-uniform-petition';
+  const KEY = 'signatures-v1';
+  const API = `https://api.countapi.xyz`;
+
+  let currentCount = 0;
+  let hasSigned = false;
+
+  async function getCount() {
+    try {
+      const r = await fetch(`${API}/get/${NAMESPACE}/${KEY}`);
+      const d = await r.json();
+      return d.value || 0;
+    } catch(e) { return currentCount; }
+  }
+
+  async function hitCount() {
+    try {
+      const r = await fetch(`${API}/hit/${NAMESPACE}/${KEY}`);
+      const d = await r.json();
+      return d.value || currentCount + 1;
+    } catch(e) { return currentCount + 1; }
+  }
+
+  async function createCounter() {
+    try {
+      await fetch(`${API}/create?namespace=${NAMESPACE}&key=${KEY}&value=0&enable_reset=0`);
+    } catch(e) {}
+  }
+
+  function updateUI(n, animate) {
+    currentCount = n;
+    const el = document.getElementById('count');
+    el.textContent = n.toLocaleString();
+    if (animate) {
+      el.classList.remove('do-pop');
+      void el.offsetWidth;
+      el.classList.add('do-pop');
+    }
+    const pct = Math.min((n / GOAL) * 100, 100);
+    document.getElementById('progress').style.width = pct + '%';
+    document.getElementById('sub-text').textContent =
+      n === 0 ? 'Be the first to sign!' :
+      n === 1 ? '1 person has spoken' :
+      `${n.toLocaleString()} people have spoken`;
+    const remaining = Math.max(GOAL - n, 0);
+    document.getElementById('goal-label').textContent =
+      remaining > 0
+        ? `${remaining.toLocaleString()} more to reach ${GOAL.toLocaleString()}`
+        : `🎉 Goal of ${GOAL.toLocaleString()} reached!`;
+  }
+
+  function checkSigned() {
+    try {
+      if (localStorage.getItem('petition_signed_nouniform') === '1') {
+        showSigned();
+        return true;
+      }
+    } catch(e) {}
+    return false;
+  }
+
+  function showSigned() {
+    hasSigned = true;
+    const btn = document.getElementById('sign-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="ti ti-check"></i> Already Signed';
+    document.getElementById('signed-msg').style.display = 'flex';
+  }
+
+  async function init() {
+    hasSigned = checkSigned();
+    let n = await getCount();
+    if (n === 0 || n === null) { await createCounter(); n = 0; }
+    updateUI(n, false);
+  }
+
+  async function signPetition() {
+    if (hasSigned) return;
+    showSigned();
+    const newCount = await hitCount();
+    updateUI(newCount, true);
+    try { localStorage.setItem('petition_signed_nouniform', '1'); } catch(e) {}
+  }
+
+  // Auto-refresh count every 10s for other visitors
+  setInterval(async () => {
+    if (!hasSigned) return;
+    const n = await getCount();
+    if (n !== currentCount) updateUI(n, true);
+  }, 10000);
+
+  function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+      const lbl = document.getElementById('copy-label');
+      lbl.textContent = 'Copied!';
+      setTimeout(() => lbl.textContent = 'Copy link', 2000);
+    }).catch(() => {
+      prompt('Copy this link:', url);
+    });
+  }
+
+  function shareWhatsApp() {
+    const text = encodeURIComponent('Sign this petition: No School Uniforms — let students wear their own clothes! ' + window.location.href);
+    window.open('https://wa.me/?text=' + text, '_blank');
+  }
+
+  function shareTwitter() {
+    const text = encodeURIComponent('I just signed the petition for #NoSchoolUniforms 🎽 Students deserve freedom to dress comfortably. Sign too! ' + window.location.href);
+    window.open('https://twitter.com/intent/tweet?text=' + text, '_blank');
+  }
+
+  init();
+</script>
+</body>
+</html>
